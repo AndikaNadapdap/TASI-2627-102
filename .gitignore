@@ -1,0 +1,66 @@
+# ========================
+# Jupyter
+# ========================
+.ipynb_checkpoints/
+
+# ========================
+# OS / Trash
+# ========================
+.Trash-0/
+.DS_Store
+
+# ========================
+# Logs & Tensorboard
+# ========================
+*.log
+log/
+runs/
+log_tensorboard/
+
+# ========================
+# Experiment outputs
+# ========================
+result/
+checkpoint_test/
+wandb/
+ray_log*/
+
+# ========================
+# Python cache
+# ========================
+__pycache__/
+*.pyc
+
+# ========================
+# Environment variables
+# ========================
+.env
+.env.*
+!.env.example
+
+# ========================
+# Saved models
+# ========================
+*.pth
+saved*/
+saved/
+
+# ========================
+# IDE / Editor
+# ========================
+.vscode/
+.idea/
+
+# ========================
+# Build / profiling
+# ========================
+*.lprof
+*.egg-info/
+docs/build/
+
+# ========================
+# Project-specific
+# ========================
+general_yaml
+docs/
+asset/

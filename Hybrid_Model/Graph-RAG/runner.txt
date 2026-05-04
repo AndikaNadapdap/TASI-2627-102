@@ -1,0 +1,39 @@
+python script\02_build_graph.py --mode s --config Graph-RAG.yaml
+python script\02_build_graph.py --mode ss --config Graph-RAG.yaml
+
+python script\02c_build_graph.py --mode s --config Graph-RAG.yaml
+
+
+python script\03a_retrieve_preferences.py --mode s --config Graph-RAG.yaml
+
+
+python script\03c_retrieve_enrich_facility.py --mode s --config Graph-RAG.yaml
+python script\03c_retrieve_enrich_facility.py --mode ss --config Graph-RAG.yaml
+
+
+python script\03c_retrieve_enrich_wisata.py --mode s --config Graph-RAG.yaml
+python script\03c_retrieve_enrich_wisata.py --mode ss --config Graph-RAG.yaml
+
+python script/03b_retrieve_candidates.py --mode ss --checkpoint TransS-Apr-01-2026_08-45-33.pth
+
+
+python script/03b_retrieve_candidates.py --mode ss --checkpoint SimMF-Apr-11-2026_13-56-18.pth
+
+python script/03b_retrieve_candidates.py --mode ss --checkpoint SimMF-Apr-11-2026_13-58-23.pth
+
+python script/03b_retrieve_candidates.py --mode ss --checkpoint SimMF-Apr-11-2026_13-58-23.pth
+
+python script/03b_retrieve_candidates.py --mode ss --checkpoint TransS-Apr-01-2026_08-44-28.pth
+
+python script/03b_retrieve_candidates.py --mode s --checkpoint TransS-Apr-01-2026_09-03-20.pth
+
+
+python script/03b_retrieve_candidates.py --mode ss --checkpoint SimMF-Apr-11-2026_14-22-48.pth
+python script/03b_retrieve_candidates.py --mode s --checkpoint SimMF-Apr-11-2026_14-24-11.pth
+
+python script/03b_retrieve_candidates.py --mode ss --checkpoint BiTGCF-Apr-12-2026_07-38-55.pth
+python script/03b_retrieve_candidates.py --mode s --checkpoint BiTGCF-Apr-12-2026_07-41-22.pth
+
+MATCH (n)
+DETACH DELETE n;
+

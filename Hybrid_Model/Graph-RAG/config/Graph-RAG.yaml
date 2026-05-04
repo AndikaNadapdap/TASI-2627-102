@@ -1,0 +1,86 @@
+# Main Configuration for Graph-RAG Recommendation System
+# ── Data paths ────────────────────────────────────────────────────────────────
+data:
+  dataset: "parawisata_semantik_spatial"
+  raw_dir: "D:/Course Directory/Semester 8/TA2/Conventional-Grag/Hybrid_Model/Dataset"
+  retrieval_dir: "D:/Course Directory/Semester 8/TA2/Conventional-Grag/Hybrid_Model/Graph-RAG/data/retrieval_results"
+  splits_dir: "D:/Course Directory/Semester 8/TA2/Conventional-Grag/Hybrid_Model/Graph-RAG/data/splits"
+  evaluation_dir: "D:/Course Directory/Semester 8/TA2/Conventional-Grag/Hybrid_Model/Graph-RAG/data/splits"
+  user_dir: "D:/Course Directory/Semester 8/TA2/Conventional-Grag/Hybrid_Model/Graph-RAG/data/users"
+
+# ── Domain configuration ──────────────────────────────────────────────────────
+domains:
+  target:
+    name: "wisata"
+    folder: "wisata"
+    inter_file: "wisata.inter"
+    item_file: "wisata.item"
+    link_file: "wisata.link"
+    kg_file: "wisata.kg"
+    evaluated: True
+
+  source:
+    name: "facility"
+    folder: "facility"
+    inter_file: "facility.inter"
+    item_file: "facility.item"
+    link_file: "facility.link"
+    kg_file: "facility.kg"
+    evaluated: False
+
+# ── Graph construction ────────────────────────────────────────────────────────
+graph:
+  include_nodes:
+    - "User"
+    - "Wisata"
+    - "Facility"
+    - "Entity"
+    - "Region"
+    - "District"
+  include_relationships:
+    - "INTERACTED"
+    - "LINKED_TO"
+    - "HAS_ATMOSPHERE"
+    - "HAS_VIEW"
+    - "HAS_ACTIVITY"
+    - "HAS_CUISINE"
+    - "HAS_DISTRICT"
+    - "HAS_REGENCY"
+    - "NEARBY_RESTAURANT"
+    - "NEARBY_AKOMODATION"
+    - "NEARBY_ATTRACTION"
+  batch_size: 1000
+
+retrieval:
+  results_dir: "/D:/Course Directory/Semester 8/TA2/Conventional-Grag/Hybrid_Model/Graph-RAG/data/retrieval_results"
+  candidates:
+    top_k: 20
+  preference_extraction:
+    min_occurrences: 1
+    top_k_attributes: 5
+  enrichment:
+    include_spatial: True
+    include_nearby: True
+    max_nearby_items: 3
+
+include_facility_context: False
+
+# ── LLM ──────────────────────────────────────────────────────────────────────
+llm:
+  models:
+    qwen:
+      # model_id: "Qwen/Qwen3-Reranker-8B"
+      # model_id: "meta-llama/Meta-Llama-3.1-8B-Instruct"
+      model_id: "Qwen/Qwen2.5-7B-Instruct"
+      # model_id: "Qwen/Qwen3-14B"
+      # model_id: "Qwen/Qwen2.5-72B"
+      max_tokens: 2048
+      temperature: 0.7
+      top_p: 0.9
+      
+    openai:
+      model_id: "gpt-5-mini"
+      max_tokens: 8000
+
+  prompt: "/D:/Course Directory/Semester 8/TA2/Conventional-Grag/Hybrid_Model/Graph-RAG/prompts"
+

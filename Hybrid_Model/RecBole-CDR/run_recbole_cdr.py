@@ -1,0 +1,18 @@
+import argparse
+import os
+from recbole_cdr.quick_start import run_recbole_cdr
+import torch
+
+if __name__ == '__main__':
+    # print("======================================Device count===============================:", torch.cuda.device_count())
+    # print("Current device:", torch.cuda.current_device())
+    # print("Device name:", torch.cuda.get_device_name(0))
+    
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--model', '-m', type=str, default='CoNet', help='name of models')
+    parser.add_argument('--config_files', type=str, default=None, help='config files')
+
+    args, _ = parser.parse_known_args()
+
+    config_file_list = args.config_files.strip().split(' ') if args.config_files else None
+    run_recbole_cdr(model=args.model, config_file_list=config_file_list)

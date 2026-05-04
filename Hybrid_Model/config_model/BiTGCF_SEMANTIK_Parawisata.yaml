@@ -1,0 +1,103 @@
+# config/bi_tgcf.yaml
+
+model: BiTGCF
+
+# Dataset settings (You need to specify the source and target domain datasets)
+source_domain:
+  dataset: facility  # e.g., "book"
+  data_path: /home/jovyan/work/TASI-105/Hybrid_Model/Dataset/parawisata_semantik
+  USER_ID_FIELD: user_id
+  ITEM_ID_FIELD: item_id
+  RATING_FIELD: rating
+  HEAD_ENTITY_ID_FIELD: head_id
+  TAIL_ENTITY_ID_FIELD: tail_id
+  RELATION_ID_FIELD: relation_id
+  ENTITY_ID_FIELD: entity_id
+  load_col:
+    inter: [user_id, item_id, rating]
+    kg: [head_id, relation_id, tail_id]
+    link: [item_id, entity_id]
+  user_inter_num_interval: [0, .inf]
+  item_inter_num_interval: [0, .inf]
+  val_interval: {}
+
+target_domain:
+  dataset: wisata
+  data_path: /home/jovyan/work/TASI-105/Hybrid_Model/Dataset/parawisata_semantik
+  USER_ID_FIELD: user_id
+  ITEM_ID_FIELD: item_id
+  RATING_FIELD: rating
+  HEAD_ENTITY_ID_FIELD: head_id
+  TAIL_ENTITY_ID_FIELD: tail_id
+  RELATION_ID_FIELD: relation_id
+  ENTITY_ID_FIELD: entity_id
+  load_col:
+    inter: [user_id, item_id, rating]
+    kg: [head_id, relation_id, tail_id]
+    link: [item_id, entity_id]
+  user_inter_num_interval: [0, .inf]
+  item_inter_num_interval: [0, .inf] 
+  val_interval: {}
+
+# General settings
+embedding_size: 50
+learning_rate: 0.001
+train_batch_size: 2048
+eval_batch_size: 4096
+
+# KG Regularization settings
+kg_reg_weight: 0.05
+kg_batch_size: 2048
+kg_tail_min_freq: 2
+kg_tail_max_freq: 20
+kg_topk_per_item: 20
+kg_direct_pair_weight: 1.5
+kg_attr_pair_weight: 1.0
+
+# Training settings
+epochs: 300
+early_stop: True
+stopping_step: 10
+num_workers: 0
+enable_amp: True
+enable_scaler: True
+
+# Evaluation settings
+eval_args:
+  split: {'RS':[0.6,0.2,0.2]}
+  split_valid: {'RS':[0.6,0.2,0.2]}
+  group_by: user
+  order: RO
+  mode:
+    valid: full
+    test: full
+metrics: ['Recall', 'NDCG', 'Hit', 'MRR']
+topk: [20]  # Now you have top 10, top 20, and top 30 recommendations
+valid_metric: Recall@20  # Set to Recall@20 for top-20 recommendations
+
+
+numerical_features: []
+
+eval_neg_sample_args:
+  strategy: full
+
+# train_neg_sample_args:
+#   distribution: uniform
+#   sample_num: 1
+#   alpha: None
+threshold:
+    rating: 3
+train_neg_sample_args: None
+
+
+seq_len: {}
+
+# # cross-validation parameters
+# cross_validation: True
+# k_fold: 10
+
+# BiTGCF specific parameters (These are example parameters, you should refer to the BiTGCF paper or RecBole-CDR documentation for the actual parameters and their meanings)
+num_forward_layers: 2
+num_backward_layers: 2
+# Add any other BiTGCF specific parameters here based on the documentation
+checkpoint_dir: /home/jovyan/work/TASI-105/Hybrid_Model/checkpoint_test/BiTGCF # New directory where model will be saved
