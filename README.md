@@ -9,11 +9,10 @@ Tourism recommendation systems often face:
 
 - **Extreme data sparsity (~99%)**
 - **Popularity bias**
-- **Cold-start issues**
 
 This project proposes a **Hybrid Graph-RAG framework** that combines:
 
-- **Semantic Knowledge Graph** → user preferences (e.g., vibe, suitability)  
+- **Semantic Knowledge Graph** → attribute item + user preferences (e.g., vibe, suitability)  
 - **Spatial Knowledge Graph** → real-world distances & locations  
 
 The system transfers knowledge from **dense domains (hotels & restaurants)** to **sparse tourism data**, producing recommendations that are both **relevant and geographically realistic**.
