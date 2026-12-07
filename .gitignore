@@ -68,3 +68,14 @@ asset/
 Data_Generation/**/out*.txt
 Data_Generation/KG_Semantik/outputs/
 __pycache__/
+
+# Data ulasan (memuat user_name dan teks scraping): jangan masuk repo publik
+input_kg_llm_*
+cleaned_*
+Data_Generation/**/reviews/
+Data_Generation/**/reviews_teks_asli/
+kg_build_review_ids.csv
+hasil_input_kg/
+*Ulasan_User_Overlap_Data*
+OneDrive_*_ulasan*.zip
+merged_all_domains_*.csv
