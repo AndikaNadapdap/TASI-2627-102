@@ -1,0 +1,118 @@
+{
+  "catatan": "Pilot SEMENTARA - qwen3:8b; bukan eksperimen akhir",
+  "seed": 42,
+  "strata": [
+    [
+      "sedikit",
+      3,
+      7
+    ],
+    [
+      "sedang",
+      8,
+      40
+    ],
+    [
+      "menengah",
+      41,
+      100
+    ],
+    [
+      "besar",
+      101,
+      300
+    ]
+  ],
+  "places": [
+    {
+      "place_id": "SAMOWISA00040",
+      "place_name": "Sijukjuk Hill",
+      "kabupaten": "SAMO",
+      "strata": "sedikit",
+      "n_ulasan": 3,
+      "entity_id": "res:sijukjuk_hill",
+      "triple_baseline_gpt5mini": 3
+    },
+    {
+      "place_id": "TAPUWISA00040",
+      "place_name": "RUMAH DOA HKBP",
+      "kabupaten": "TAPU",
+      "strata": "sedikit",
+      "n_ulasan": 3,
+      "entity_id": "res:rumah_doa_hkbp",
+      "triple_baseline_gpt5mini": 3
+    },
+    {
+      "place_id": "HUMBWISA00005",
+      "place_name": "Kolam Renang Lintong",
+      "kabupaten": "HUMB",
+      "strata": "sedikit",
+      "n_ulasan": 5,
+      "entity_id": "res:kolam_renang_lintong",
+      "triple_baseline_gpt5mini": 5
+    },
+    {
+      "place_id": "DAIRWISA00001",
+      "place_name": "Air Terjun Lae Pandaroh",
+      "kabupaten": "DAIR",
+      "strata": "sedang",
+      "n_ulasan": 35,
+      "entity_id": "res:air_terjun_lae_pandaroh",
+      "triple_baseline_gpt5mini": 25
+    },
+    {
+      "place_id": "HUMBWISA00004",
+      "place_name": "Air Terjun Sigota-gota Sipultak Hoda",
+      "kabupaten": "HUMB",
+      "strata": "sedang",
+      "n_ulasan": 11,
+      "entity_id": "res:air_terjun_sigota-gota_sipultak_hoda",
+      "triple_baseline_gpt5mini": 11
+    },
+    {
+      "place_id": "KAROWISA00037",
+      "place_name": "Permandian Air Panas Meliala",
+      "kabupaten": "KARO",
+      "strata": "sedang",
+      "n_ulasan": 16,
+      "entity_id": "res:permandian_air_panas_meliala",
+      "triple_baseline_gpt5mini": 16
+    },
+    {
+      "place_id": "TOBAWISA00016",
+      "place_name": "Lumban Binanga Beach Laguboti",
+      "kabupaten": "TOBA",
+      "strata": "sedang",
+      "n_ulasan": 9,
+      "entity_id": "res:lumban_binanga_beach_laguboti",
+      "triple_baseline_gpt5mini": 9
+    },
+    {
+      "place_id": "SAMOWISA00043",
+      "place_name": "Sopo Guru Tatea Bulan",
+      "kabupaten": "SAMO",
+      "strata": "menengah",
+      "n_ulasan": 90,
+      "entity_id": "res:sopo_guru_tatea_bulan",
+      "triple_baseline_gpt5mini": 30
+    },
+    {
+      "place_id": "KAROWISA00034",
+      "place_name": "Pantai SINALSAL Tongging",
+      "kabupaten": "KARO",
+      "strata": "menengah",
+      "n_ulasan": 83,
+      "entity_id": "res:pantai_sinalsal_tongging",
+      "triple_baseline_gpt5mini": 30
+    },
+    {
+      "place_id": "SIMAWISA00025",
+      "place_name": "Wisata Anugerah Indah Sippan",
+      "kabupaten": "SIMA",
+      "strata": "besar",
+      "n_ulasan": 152,
+      "entity_id": "res:wisata_anugerah_indah_sippan",
+      "triple_baseline_gpt5mini": 30
+    }
+  ]
+}

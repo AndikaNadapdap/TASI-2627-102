@@ -20,7 +20,13 @@ ap.add_argument("--model", help="nama model Ollama (default di notebook: qwen3:8
 ap.add_argument("--input", help="path file input ulasan JSON")
 ap.add_argument("--num-ctx", type=int)
 ap.add_argument("--stop-after", type=int, help="berhenti setelah sel kode ke-N (debug)")
+ap.add_argument("--env", action="append", default=[], metavar="KEY=VAL",
+                help="variabel lingkungan tambahan, mis. --env KG_PILOT_COND=v2 (boleh berulang)")
 args = ap.parse_args()
+
+for kv in args.env:
+    k, _, v = kv.partition("=")
+    os.environ[k] = v
 
 for env, val in [("KG_LIMIT", args.limit), ("KG_MODEL", args.model),
                  ("KG_INPUT", args.input and str(Path(args.input).resolve())), ("KG_NUM_CTX", args.num_ctx)]:

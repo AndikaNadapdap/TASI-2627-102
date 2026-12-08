@@ -150,11 +150,12 @@ def call_ollama(model, system_prompt, prompt, schema, options, caps):
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": prompt},
         ],
-        "format": schema,
         "stream": False,
         "options": options,
         "keep_alive": "30m",
     }
+    if schema is not None:  # None = teks bebas (dipakai baseline dengan prompt asli)
+        payload["format"] = schema
     if "thinking" in caps:
         payload["think"] = False
     t0 = time.time()
